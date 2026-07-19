@@ -1,0 +1,71 @@
+[versions]
+# SDK Versions
+compileSdk = "36"
+targetSdk = "35"
+minSdk = "26"
+
+# Build System & Gradle Plugins
+android-gradle = "8.12.1"
+kotlin = "2.2.10"
+org-jetbrains-kotlin-plugin-compose = "2.2.10"
+com-google-devtools-ksp = "2.3.3"
+hilt = "2.57.2"
+androidx-hilt = "1.3.0"
+
+# Kotlin & Coroutines
+coroutines = "1.10.2"
+
+# Core AndroidX Libraries
+androidx-appcompat = "1.7.1"
+androidx-core-splashscreen = "1.0.1"
+androidx-fragment = "1.8.9"
+
+# UI Components
+androidx-compose-bom = "2025.08.00"
+google-android-material = "1.12.0"
+
+# Networking
+retrofit2 = "3.0.0"
+
+# Testing
+androidx-test-espresso = "3.7.0"
+androidx-test-ext-junit = "1.3.0"
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "android-gradle" }
+android-library = { id = "com.android.library", version.ref = "android-gradle" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+org-jetbrains-kotlin-plugin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "org-jetbrains-kotlin-plugin-compose" }
+com-google-devtools-ksp = { id = "com.google.devtools.ksp", version.ref = "com-google-devtools-ksp" }
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
+
+[libraries]
+# Kotlin & Coroutines
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+
+# Core AndroidX Libraries
+androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "androidx-appcompat" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "androidx-core-splashscreen" }
+androidx-constraintlayout = { module = "androidx.constraintlayout:constraintlayout" }
+androidx-fragment = { group = "androidx.fragment", name = "fragment-ktx", version.ref = "androidx-fragment" }
+
+# UI Components
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "androidx-compose-bom" }
+androidx-compose-material-material = { module = "androidx.compose.material:material" }
+androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling" }
+androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+com-google-android-material-material = { group = "com.google.android.material", name = "material", version.ref = "google-android-material" }
+
+# Dependency Injection
+hilt-android = { group = "com.google.dagger", name = "hilt-android", version.ref = "hilt" }
+hilt-compiler = { group = "com.google.dagger", name = "hilt-compiler", version.ref = "hilt" }
+androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "androidx-hilt" }
+hilt-android-testing = { group = "com.google.dagger", name = "hilt-android-testing", version.ref = "hilt" }
+
+# Networking
+retrofit = { group = "com.squareup.retrofit2", name = "retrofit", version.ref = "retrofit2" }
+converter-gson = { group = "com.squareup.retrofit2", name = "converter-gson", version.ref = "retrofit2" }
+
+# Testing
+androidx-test-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidx-test-ext-junit" }
+androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "androidx-test-espresso" }

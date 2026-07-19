@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">SearchSongsByChords</string>
+    <string name="type_a_chord">Type a chord</string>
+    <string name="search">Search</string>
+    <string name="no_songs_found">No songs found.</string>
+    <string name="error_parsing_query">Error parsing query: %1$s\n<![CDATA[Query format is <Note><Accidental>:<DegreeShorthand>]]>\nExamples: \nC:maj7\nBb:7\nF#:min7</string>
+    <string name="error_no_query">Error parsing query: please enter a chord</string>
+</resources>

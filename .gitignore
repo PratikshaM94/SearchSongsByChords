@@ -1,0 +1,26 @@
+gitignore
+# Gradle files
+.gradle/
+build/
+
+# IntelliJ / Android Studio files
+*.iml
+.idea/
+.idea/libraries/
+.idea/modules.xml
+.idea/workspace.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/caches/
+
+# Local configuration
+local.properties
+.DS_Store
+
+# Log files
+*.log
+
+# Built artifacts
+*.apk
+*.aar
+*.jar
