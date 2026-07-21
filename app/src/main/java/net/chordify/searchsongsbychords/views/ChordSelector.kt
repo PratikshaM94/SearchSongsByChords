@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
@@ -34,6 +35,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.chordify.domain_layer.entities.musical.DegreeShorthand
 import net.chordify.domain_layer.entities.musical.Natural
+import net.chordify.searchsongsbychords.R
+import net.chordify.searchsongsbychords.utilities.Utils.fontSizeResource
 
 private val ROOT_NOTES = Natural.entries
 private val CHORD_QUALITIES = listOf(
@@ -44,7 +47,6 @@ private val CHORD_QUALITIES = listOf(
 
 private val BorderColor = Color.Gray.copy(alpha = 0.5f)
 private val SelectedHighlight = Color(0xFFDDEEEF)
-
 @Composable
 fun ChordSelector(
     selectedRootNote: Natural?,
@@ -57,15 +59,20 @@ fun ChordSelector(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+            .padding(
+                horizontal = dimensionResource(R.dimen.spacing_large),
+                vertical = dimensionResource(
+                    R.dimen.spacing_small
+                )
+            ),
+        horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.spacing_medium))
     ) {
         Box(
             modifier = Modifier
-                .height(80.dp)
+                .height(dimensionResource(R.dimen.chord_selector_height))
                 .then(
                     if (selectedRootNote == null) Modifier.fillMaxWidth()
-                    else Modifier.width(100.dp)
+                    else Modifier.width(dimensionResource(R.dimen.chord_button_width_min))
                 )
                 .clip(RoundedCornerShape(8.dp))
                 .border(1.dp, BorderColor, RoundedCornerShape(8.dp))
@@ -86,10 +93,14 @@ fun ChordSelector(
         if (selectedRootNote != null) {
             Box(
                 modifier = Modifier
-                    .height(80.dp)
+                    .height(dimensionResource(R.dimen.chord_selector_height))
                     .weight(1f)
-                    .clip(RoundedCornerShape(8.dp))
-                    .border(1.dp, BorderColor, RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(dimensionResource(R.dimen.chord_card_corner_radius)))
+                    .border(
+                        dimensionResource(R.dimen.border_thickness),
+                        BorderColor,
+                        RoundedCornerShape(dimensionResource(R.dimen.chord_card_corner_radius))
+                    )
             ) {
                 ChordQualitiesSelector(
                     rootNote = selectedRootNote,
@@ -128,7 +139,7 @@ fun RootNotesSelector(
                         .clickable { onRootNoteSelected(note) },
                     contentAlignment = Alignment.Center
                 ) {
-                    Text(text = note.name, fontSize = 20.sp)
+                    Text(text = note.name, fontSize = fontSizeResource(R.dimen.text_size_large))
                     if (index < rootNotes.size - 1) {
                         Divider(
                             modifier = Modifier
@@ -150,14 +161,14 @@ fun SelectedRootView(note: Natural, onClick: () -> Unit) {
         modifier = Modifier
             .fillMaxSize()
             .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = dimensionResource(R.dimen.spacing_large)),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(text = note.name, fontSize = 24.sp)
+        Text(text = note.name, fontSize = fontSizeResource(R.dimen.text_size_selected_root))
         Text(
             text = ">",
-            fontSize = 18.sp,
+            fontSize = fontSizeResource(R.dimen.text_size_medium),
             color = Color.Gray,
             fontWeight = FontWeight.Light
         )
@@ -205,10 +216,20 @@ fun ChordText(root: String, quality: String, fontSize: TextUnit = 24.sp) {
             append(root)
 
             if (quality == "m7") {
-                withStyle(style = SpanStyle(baselineShift = BaselineShift.Subscript, fontSize = superScriptSize)) {
+                withStyle(
+                    style = SpanStyle(
+                        baselineShift = BaselineShift.Subscript,
+                        fontSize = superScriptSize
+                    )
+                ) {
                     append("m")
                 }
-                withStyle(style = SpanStyle(baselineShift = BaselineShift.Superscript, fontSize = superScriptSize)) {
+                withStyle(
+                    style = SpanStyle(
+                        baselineShift = BaselineShift.Superscript,
+                        fontSize = superScriptSize
+                    )
+                ) {
                     append("7")
                 }
             } else if (quality.isNotEmpty()) {

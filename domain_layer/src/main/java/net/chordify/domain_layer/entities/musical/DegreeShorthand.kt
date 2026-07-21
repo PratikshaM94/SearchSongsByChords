@@ -1,7 +1,7 @@
 package net.chordify.domain_layer.entities.musical
 
 enum class DegreeShorthand(val apiLabel: String, val uiLabel: String) {
-    MAJ("maj", ""),
+    MAJ("maj", "maj"),
 
     MIN("min", "m"),
     DIM("dim", "dim"),

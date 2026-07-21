@@ -1,5 +1,6 @@
 <resources>
     <string name="app_name">SearchSongsByChords</string>
+    <string name="unknown_title">Unknown Title</string>
     <string name="error_network">Please check your internet connection and try again.</string>
     <string name="error_server">Server error. Please try again later.</string>
     <string name="error_unknown">An unexpected error occurred.</string>

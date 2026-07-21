@@ -1,6 +1,6 @@
 [versions]
 # SDK Versions
-compileSdk = "36"
+compileSdk = "35"
 targetSdk = "35"
 minSdk = "26"
 

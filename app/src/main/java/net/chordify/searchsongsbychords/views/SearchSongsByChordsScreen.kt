@@ -4,8 +4,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Scaffold
 import androidx.compose.material.Text
@@ -21,14 +23,13 @@ import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import net.chordify.domain_layer.entities.Song
 import net.chordify.domain_layer.entities.generic.ErrorTypes
 import net.chordify.domain_layer.entities.musical.DegreeShorthand
 import net.chordify.domain_layer.entities.musical.Natural
 import net.chordify.searchsongsbychords.R
 import net.chordify.searchsongsbychords.SearchSongsByChordsViewModel
+import net.chordify.searchsongsbychords.utilities.Utils.fontSizeResource
 
 @Composable
 fun SearchSongsByChordsScreen(viewModel: SearchSongsByChordsViewModel) {
@@ -77,19 +78,21 @@ fun SearchSongsByChordsContent(
         Scaffold(
             topBar = {
                 TopAppBar(
-                    modifier = Modifier.height(72.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(dimensionResource(R.dimen.top_app_bar_height))
+                        .statusBarsPadding(),
                     backgroundColor = colorResource(R.color.swampyGreen),
-                    elevation = 0.dp,
                     title = {
                         Box(
                             modifier = Modifier.fillMaxHeight(),
-                            contentAlignment = Alignment.CenterStart
+                            contentAlignment = Alignment.Center
                         ) {
                             Text(
                                 text = stringResource(R.string.app_name),
                                 fontWeight = FontWeight.SemiBold,
                                 color = Color.White,
-                                fontSize = 20.sp
+                                fontSize = fontSizeResource(R.dimen.text_size_large)
                             )
                         }
                     }
@@ -115,8 +118,8 @@ fun SearchSongsByChordsContent(
 
                 Column(
                     modifier = Modifier.padding(
-                        start = dimensionResource(R.dimen.margin_larger),
-                        end = dimensionResource(R.dimen.margin_default)
+                        start = dimensionResource(R.dimen.margin_medium),
+                        end = dimensionResource(R.dimen.margin_medium)
                     )
                 ) {
                     SongsResultList(

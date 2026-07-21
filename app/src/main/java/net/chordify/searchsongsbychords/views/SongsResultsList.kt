@@ -11,20 +11,21 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.colorResource
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.BaselineShift
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.chordify.domain_layer.entities.Song
 import net.chordify.domain_layer.entities.musical.DegreeShorthand
-
-private val DesignGrey = Color(0xFF808080)
+import net.chordify.searchsongsbychords.R
+import net.chordify.searchsongsbychords.utilities.Utils.fontSizeResource
 
 @Composable
 fun SongsResultList(
@@ -42,8 +43,10 @@ fun SongsResultList(
             error != null -> {
                 Text(text = error, modifier = Modifier.align(Alignment.Center))
             }
+
             else -> {
-                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                LazyColumn(modifier = Modifier.fillMaxSize().padding(start = dimensionResource(R.dimen.margin_default),
+                    end = dimensionResource(R.dimen.margin_default),)) {
                     items(songs) { song ->
                         SongResultItem(song)
                     }
@@ -60,9 +63,9 @@ fun SongResultItem(
 ) {
     val annotatedString = buildAnnotatedString {
         val artist = song.artistName ?: ""
-        val title = song.title ?: "Unknown Title"
+        val title = song.title ?: stringResource(R.string.unknown_title)
 
-        withStyle(style = SpanStyle(color = DesignGrey)) {
+        withStyle(style = SpanStyle()) {
             if (artist.isNotEmpty()) {
                 append(artist)
                 append(" - ")
@@ -71,13 +74,14 @@ fun SongResultItem(
         }
 
         if (song.chordSummary.isNotEmpty()) {
-            withStyle(style = SpanStyle(color = DesignGrey)) {
+            withStyle(style = SpanStyle()) {
                 append(": ")
             }
-            song.chordSummary.forEachIndexed { index, chord ->
+            val sortedChords = song.chordSummary.sorted()
+            sortedChords.forEachIndexed { index, chord ->
                 appendChord(chord)
-                if (index < song.chordSummary.size - 1) {
-                    withStyle(style = SpanStyle(color = DesignGrey)) {
+                if (index < sortedChords.size - 1) {
+                    withStyle(style = SpanStyle()) {
                         append(", ")
                     }
                 }
@@ -87,9 +91,11 @@ fun SongResultItem(
 
     Text(
         text = annotatedString,
+        color = colorResource(R.color.brownGrey),
         style = MaterialTheme.typography.body2,
-        modifier = modifier.padding(vertical = 2.dp),
-        lineHeight = 18.sp
+        modifier = modifier.padding(vertical = dimensionResource(R.dimen.spacing_small)),
+        fontSize = fontSizeResource(R.dimen.text_size_small),
+        lineHeight = fontSizeResource(R.dimen.text_size_medium),
     )
 }
 
@@ -100,12 +106,14 @@ private fun AnnotatedString.Builder.appendChord(chord: String) {
 
     val shorthand = DegreeShorthand.entries.find { it.uiLabel == label }
 
-    withStyle(style = SpanStyle(color = DesignGrey)) {
+    withStyle(style = SpanStyle()) {
         append(root)
 
         if (shorthand != null) {
-            when (shorthand) {
-                DegreeShorthand.MIN7 -> {
+            val uiLabel = shorthand.uiLabel
+
+            when {
+                shorthand == DegreeShorthand.MIN7 -> {
                     withStyle(
                         style = SpanStyle(
                             baselineShift = BaselineShift.Subscript,
@@ -123,17 +131,26 @@ private fun AnnotatedString.Builder.appendChord(chord: String) {
                         append("7")
                     }
                 }
-                else -> {
-                    val uiLabel = shorthand.uiLabel
-                    if (uiLabel.isNotEmpty() && uiLabel != "maj") {
-                        withStyle(
-                            style = SpanStyle(
-                                baselineShift = BaselineShift.Superscript,
-                                fontSize = 10.sp
-                            )
-                        ) {
-                            append(uiLabel)
-                        }
+
+                uiLabel == "m" -> {
+                    withStyle(
+                        style = SpanStyle(
+                            baselineShift = BaselineShift.Subscript,
+                            fontSize = 10.sp
+                        )
+                    ) {
+                        append("m")
+                    }
+                }
+
+                uiLabel.isNotEmpty() -> {
+                    withStyle(
+                        style = SpanStyle(
+                            baselineShift = BaselineShift.Superscript,
+                            fontSize = 10.sp
+                        )
+                    ) {
+                        append(uiLabel)
                     }
                 }
             }
@@ -148,7 +165,7 @@ private fun SongResultItemPreview() {
         song = Song(
             title = "While Were Young (Prod. by Fisticuffs)",
             artistName = "Jhene Aiko",
-            chordSummary = listOf("D:maj7", "G:maj7")
+            chordSummary = listOf("G:maj7", "D:maj", "G:7", "G:m7")
         )
     )
 }

@@ -31,8 +31,6 @@ class SearchSongsByChordsScreenTest {
 
         composeTestRule.onNodeWithText("SearchSongsByChords").assertIsDisplayed()
 
-        composeTestRule.onNodeWithText("Pick a root note to start", ignoreCase = true).assertIsDisplayed()
-
         composeTestRule.onNodeWithText("A").assertIsDisplayed()
         composeTestRule.onNodeWithText("C").assertIsDisplayed()
     }

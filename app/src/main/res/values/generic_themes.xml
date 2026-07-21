@@ -12,5 +12,4 @@
         <item name="windowNoTitle">true</item>
     </style>
 
-    <style name="Theme.SearchSongsByChords.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
 </resources>
