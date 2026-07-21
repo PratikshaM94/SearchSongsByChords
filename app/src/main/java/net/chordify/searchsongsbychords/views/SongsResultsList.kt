@@ -1,6 +1,7 @@
 package net.chordify.searchsongsbychords.views
 
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -8,9 +9,10 @@ import androidx.compose.material.CircularProgressIndicator
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -21,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import net.chordify.domain_layer.entities.Song
 import net.chordify.domain_layer.entities.musical.DegreeShorthand
-import net.chordify.searchsongsbychords.R
 
 private val DesignGrey = Color(0xFF808080)
 
@@ -29,35 +30,22 @@ private val DesignGrey = Color(0xFF808080)
 fun SongsResultList(
     songs: List<Song>,
     isLoading: Boolean,
-    error: String?,
-    modifier: Modifier = Modifier
+    error: String?
 ) {
-    Column(modifier = modifier) {
+    Box(modifier = Modifier.fillMaxSize()) {
         when {
-            error != null && songs.isEmpty() -> {
-                Text(
-                    text = error,
-                    color = Color.Red,
-                    style = MaterialTheme.typography.body1,
-                    modifier = Modifier.padding(dimensionResource(R.dimen.margin_larger))
-                )
-            }
-
             isLoading -> {
-                CircularProgressIndicator(
-                    modifier = Modifier.padding(dimensionResource(R.dimen.margin_larger))
-                )
+                CircularProgressIndicator(modifier = Modifier
+                    .align(Alignment.Center)
+                    .testTag("loader"))
             }
-
+            error != null -> {
+                Text(text = error, modifier = Modifier.align(Alignment.Center))
+            }
             else -> {
-                LazyColumn(
-                    modifier = Modifier.padding(
-                        start = 0.dp,
-                        end = dimensionResource(R.dimen.margin_default)
-                    )
-                ) {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
                     items(songs) { song ->
-                        SongResultItem(song = song)
+                        SongResultItem(song)
                     }
                 }
             }
@@ -106,24 +94,18 @@ fun SongResultItem(
 }
 
 private fun AnnotatedString.Builder.appendChord(chord: String) {
-    // 1. Split the chord (e.g., "C#:m7" -> root: "C#", label: "m7")
     val parts = chord.split(":")
     val root = parts[0]
     val label = if (parts.size > 1) parts[1] else ""
 
-    // 2. Resolve the shorthand Enum using the uiLabel
-    // This ensures consistency with the ChordSelector UI logic
     val shorthand = DegreeShorthand.entries.find { it.uiLabel == label }
 
     withStyle(style = SpanStyle(color = DesignGrey)) {
-        // Append the root exactly as provided (handles C# correctly)
         append(root)
 
         if (shorthand != null) {
-            // Styling logic aligned with ChordSelector/ChordText
             when (shorthand) {
                 DegreeShorthand.MIN7 -> {
-                    // Requirement: m in Subscript, 7 in Superscript
                     withStyle(
                         style = SpanStyle(
                             baselineShift = BaselineShift.Subscript,
@@ -142,7 +124,6 @@ private fun AnnotatedString.Builder.appendChord(chord: String) {
                     }
                 }
                 else -> {
-                    // For others (maj7, 7, etc.), use Superscript if label isn't "maj"
                     val uiLabel = shorthand.uiLabel
                     if (uiLabel.isNotEmpty() && uiLabel != "maj") {
                         withStyle(

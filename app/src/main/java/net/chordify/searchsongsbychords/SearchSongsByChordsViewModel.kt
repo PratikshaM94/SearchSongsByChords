@@ -27,13 +27,13 @@ class SearchSongsByChordsViewModel @Inject constructor(
     private val _selectedChord = MutableStateFlow<DegreeShorthand?>(null)
     private val _songs = MutableStateFlow<List<Song>?>(null)
     private val _isLoading = MutableStateFlow(false)
-    private val  _error = MutableStateFlow<ErrorTypes?>(null)
+    private val _error = MutableStateFlow<ErrorTypes?>(null)
 
     val selectedRootNote: StateFlow<Natural?> = _selectedRootNote.asStateFlow()
     val selectedChord: StateFlow<DegreeShorthand?> = _selectedChord.asStateFlow()
     val songs: StateFlow<List<Song>?> = _songs.asStateFlow()
     val isLoading: StateFlow<Boolean> = _isLoading.asStateFlow()
-    val error: StateFlow<ErrorTypes?> =  _error.asStateFlow()
+    val error: StateFlow<ErrorTypes?> = _error.asStateFlow()
 
     fun onNoteSelected(note: Natural) {
         _selectedRootNote.value = note
