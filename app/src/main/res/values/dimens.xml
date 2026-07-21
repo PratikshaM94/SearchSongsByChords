@@ -1,19 +1,26 @@
 <resources>
-    <dimen name="margin_default">6dp</dimen>
-    <dimen name="margin_large">10dp</dimen>
-    <dimen name="margin_larger">16dp</dimen>
-    <dimen name="margin_huge">20dp</dimen>
-    <dimen name="margin_huger">32dp</dimen>
-    <dimen name="margin_gigantic">60dp</dimen>
 
-    <dimen name="textSizeTitle">24sp</dimen>
-    <dimen name="textSizeSubTitle">16sp</dimen>
-    <dimen name="textSizeSettingItem">15sp</dimen>
-    <dimen name="textSizeHuge">48sp</dimen>
-    <dimen name="textSizeEvenLarger">22sp</dimen>
-    <dimen name="textSizeLarger">18sp</dimen>
-    <dimen name="textSizeLarge">16sp</dimen>
-    <dimen name="textSizeDefault">14sp</dimen>
-    <dimen name="textSizeSmall">12sp</dimen>
-    <dimen name="textSizeTiny">10sp</dimen>
-</resources>
+    <!-- Component Dimensions -->
+    <dimen name="top_app_bar_height">90dp</dimen>
+    <dimen name="chord_selector_height">90dp</dimen>
+    <dimen name="chord_button_width_min">100dp</dimen>
+
+    <!-- Spacing & Margins-->
+        <dimen name="margin_default">6dp</dimen>
+        <dimen name="margin_medium">14dp</dimen>
+
+    <!-- Standard Spacing and Margins -->
+    <dimen name="spacing_small">8dp</dimen>
+    <dimen name="spacing_medium">12dp</dimen>
+    <dimen name="spacing_large">16dp</dimen>
+
+    <!-- Component Specific Dimensions -->
+    <dimen name="chord_card_corner_radius">8dp</dimen>
+    <dimen name="border_thickness">1dp</dimen>
+
+    <!-- Text Sizes -->
+    <dimen name="text_size_selected_root">24sp</dimen>
+        <dimen name="text_size_small">16sp</dimen>
+        <dimen name="text_size_medium">18sp</dimen>
+        <dimen name="text_size_large">22sp</dimen>
+    </resources>
